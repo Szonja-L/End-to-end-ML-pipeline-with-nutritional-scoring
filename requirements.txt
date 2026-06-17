@@ -1,0 +1,14 @@
+pandas>=2.1,<4.0
+numpy>=1.26
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.18
+streamlit>=1.30
+
+# Notebook tooling (only needed to re-run / re-author the notebook)
+jupyter>=1.0
+jupytext>=1.16
+nbconvert>=7.16
+ipykernel>=6.29
+kaleido==0.2.1
