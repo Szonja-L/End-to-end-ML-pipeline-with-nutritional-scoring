@@ -3,7 +3,7 @@
 **PCA + K-Means + Random Forest on an Open Food Facts–style product dataset**
 
 An end-to-end machine learning pipeline covering dimensionality reduction (PCA),
-unsupervised clustering (K-means), and supervised classification (Random Forest) —
+unsupervised clustering (K-means), and supervised classification (Random Forest) -
 applied to predicting a packaged food product's **Nutri-Score** nutritional quality
 grade (A–E) from its nutrient content.
 
@@ -14,7 +14,7 @@ grade (A–E) from its nutrient content.
 ## Why this project
 
 [Open Food Facts](https://world.openfoodfacts.org/) is a free, crowd-sourced database
-of millions of packaged food products from 150+ countries — nutrient values, brands,
+of millions of packaged food products from 150+ countries: nutrient values, brands,
 categories, and (where computable) a Nutri-Score grade. It's one of the most realistic
 non-bioinformatics datasets available for practicing a full ML toolkit: large, genuinely
 messy, and meaningfully structured. This project builds:
@@ -25,7 +25,7 @@ messy, and meaningfully structured. This project builds:
    no label information.
 3. **A Random Forest classifier** to predict the Nutri-Score grade from a feature set
    that deliberately excludes the two fields (fiber, fruit/vegetable/nut %) most often
-   missing in real-world submissions — a genuinely useful capability, not a circular one.
+   missing in real-world submissions, a genuinely useful capability, not a circular one.
 4. **An interactive Streamlit dashboard** to explore all of the above, plus a live
    "score a product" tool.
 
@@ -42,14 +42,14 @@ PyPI/npm/GitHub were network-reachable), so:
   10,200 products instead of downloading the real file. It is *not* random noise:
   - Uses the **exact column names and units** from the real OFF CSV export.
   - Draws nutrient values from **per-category distributions** grounded in published
-    nutrition data (USDA FoodData Central category averages, OFF category pages) —
+    nutrition data (USDA FoodData Central category averages, OFF category pages):
     e.g. biscuits, cheese, soda, and fresh vegetables each have realistic, distinct
     nutrient ranges, not uniform random numbers.
   - Computes the Nutri-Score grade using the **real, published FSA-NPS formula**
     (`src/compute_nutriscore.py`), so the label is a genuine function of the nutrients,
-    exactly as in the real database — not assigned randomly.
+    exactly as in the real database, not assigned randomly.
   - Injects the **same kinds of messiness** the real export is known for: missing
-    fields (with realistic, field-specific missingness rates — e.g. fiber missing in
+    fields (with realistic, field-specific missingness rates, e.g. fiber missing in
     ~28% of rows, the fruit/veg/nut estimate missing in ~60%+, mirroring the real
     database), unit-confusion outliers, and near-duplicate re-submissions.
 
@@ -58,11 +58,11 @@ PyPI/npm/GitHub were network-reachable), so:
   https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz
   ```
   and point `DATA_PATH` (in the notebook or `app.py`) at the decompressed file. Every
-  downstream step — cleaning, feature engineering, PCA, K-means, the classifier — is
+  downstream step: cleaning, feature engineering, PCA, K-means, the classifier, is
   written against the real OFF column schema and needs no code changes.
 
 This tradeoff is made explicit rather than silently assumed, and the synthetic
-generator is itself a piece of documented, reviewable code — see
+generator is itself a piece of documented, reviewable code, see
 `src/generate_data.py` and `src/compute_nutriscore.py`.
 
 ---
@@ -74,15 +74,15 @@ generator is itself a piece of documented, reviewable code — see
 | Dimensionality reduction | PCA | 11 nutrient features → **7 components**, 91.9% variance explained |
 | Clustering | K-means | **K=4** selected by silhouette score (0.339); clusters map cleanly onto recognizable food groups |
 | Classification | Random Forest | **82.7% accuracy / 0.80 macro-F1** predicting Nutri-Score grade *without* fiber or fruit/veg/nut % |
-| Baseline | Logistic Regression | 60.9% accuracy — confirms the Random Forest's nonlinear splits genuinely earn their complexity |
+| Baseline | Logistic Regression | 60.9% accuracy: confirms the Random Forest's nonlinear splits genuinely earn their complexity |
 
 ### PCA: two interpretable axes emerge
 
 ![PCA scatter by grade](figures/03_pca_scatter_by_grade.png)
 
-**PC1** is dominated by fat, protein, saturated fat, and energy — an "energy-dense /
+**PC1** is dominated by fat, protein, saturated fat, and energy: an "energy-dense /
 macronutrient-rich" axis. **PC2** is dominated by sugars and carbs (positive) versus
-sodium and salt (negative) — a "sweet vs. salty" axis. Products visibly trend from
+sodium and salt (negative), a "sweet vs. salty" axis. Products visibly trend from
 grade A (lower-left) toward grade E (upper-right) in this space, even though PCA was
 never told the grade.
 
@@ -91,23 +91,23 @@ never told the grade.
 ![Cluster nutrient heatmap](figures/06_cluster_nutrient_heatmap.png)
 
 Four clusters emerge, each reading as a recognizable, distinct food group:
-- **Cluster 0** — low energy/fat/sat-fat → mostly yogurts, prepared meals, sodas; dominant grade A
-- **Cluster 1** — high carbs/fiber, low sat-fat → mostly cereals/bread; dominant grade C
-- **Cluster 2** — high sat-fat, low carbs/sugar → mostly cheese/processed meat; dominant grade E
-- **Cluster 3** — high sat-fat, carbs, *and* sugar → mostly biscuits/confectionery; dominant grade E
+- **Cluster 0** - low energy/fat/sat-fat → mostly yogurts, prepared meals, sodas; dominant grade A
+- **Cluster 1** - high carbs/fiber, low sat-fat → mostly cereals/bread; dominant grade C
+- **Cluster 2** - high sat-fat, low carbs/sugar → mostly cheese/processed meat; dominant grade E
+- **Cluster 3** - high sat-fat, carbs, *and* sugar → mostly biscuits/confectionery; dominant grade E
 
 ### The classifier's errors are concentrated at adjacent grades
 
 ![Confusion matrix](figures/07_confusion_matrix.png)
 
 Almost all misclassifications land on a neighboring grade (e.g. true B predicted as A
-or C); errors that jump multiple grades (A confused with D/E) are rare. Grade B — a
-narrow band between A and C — is the hardest to classify correctly, which matches the
+or C); errors that jump multiple grades (A confused with D/E) are rare. Grade B, a
+narrow band between A and C, is the hardest to classify correctly, which matches the
 intuition that B sits closest to two decision boundaries at once.
 
 ![Feature importance](figures/08_feature_importance.png)
 
-Saturated fat, total fat, and energy density are the strongest predictors — consistent
+Saturated fat, total fat, and energy density are the strongest predictors - consistent
 with the official formula, where energy and saturated fat are two of its four
 "negative" scoring components.
 
@@ -182,8 +182,8 @@ since PCA is scale-sensitive and several features have very different natural ra
 nutrient groups implicitly dominate Euclidean distance. K is chosen by maximizing the
 silhouette score across K=2..10, not by eyeballing an elbow plot.
 
-**Classification.** Deliberately excludes fiber and the fruit/vegetable/nut estimate —
-the two fields most often missing in real OFF submissions — so the model answers a
+**Classification.** Deliberately excludes fiber and the fruit/vegetable/nut estimate,
+the two fields most often missing in real OFF submissions, so the model answers a
 genuinely useful question: *can we estimate a Nutri-Score grade for products with
 incomplete nutrition data?* A small grid search (3×3×2 = 18 combinations, 3-fold CV,
 optimizing macro F1) tunes the Random Forest; macro F1 rather than accuracy is the
@@ -191,13 +191,13 @@ optimization target so that the rarer grade B isn't sacrificed for raw accuracy 
 dominant grade E.
 
 **Nutri-Score formula.** This project implements the classic, fully-published
-FSA-NPS formula (A-points minus C-points, with the protein-cap rule) — the version
+FSA-NPS formula (A-points minus C-points, with the protein-cap rule), the version
 used by Open Food Facts since 2014 and by the overwhelming majority of public OFF
 tutorials and papers. Nutri-Score moved to a revised, category-specific algorithm at
 the end of 2023 (separate point tables for beverages, cheeses, and added fats, plus a
 sweetener penalty for drinks); that revision needs a larger set of category-specific
 lookup tables not fully published in one reusable spec, so it's out of scope here. This
-choice is documented rather than silently assumed — see `src/compute_nutriscore.py`.
+choice is documented rather than silently assumed, see `src/compute_nutriscore.py`.
 
 ---
 
@@ -208,7 +208,7 @@ choice is documented rather than silently assumed — see `src/compute_nutriscor
   step, and the code is written to support that with a one-line `DATA_PATH` change.
 - Implements the classic (pre-2023) Nutri-Score formula rather than the current
   category-specific revision.
-- No text features from product names or ingredient lists are used yet — incorporating
+- No text features from product names or ingredient lists are used yet, incorporating
   those (e.g. via an NLP pipeline) could likely close some of the remaining gap on the
   hardest grade to classify, B.
 
